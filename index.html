@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grounded or not | Claim checker</title>
+  <style>
+    :root { color-scheme: light; font: 100%/1.5 "Inter", system-ui, sans-serif; color: #172e35; background: #f5f8f8 }
+    * { box-sizing: border-box }
+    body { margin: 0 }
+    main { max-width: 68rem; margin: auto; padding: clamp(1rem, 5vw, 4rem) 1.25rem }
+    h1 { font: 600 clamp(2.4rem, 6vw, 4.5rem)/1.08 "Georgia", serif; letter-spacing: -.045em; margin: 0 }
+    header p { color: #435c63; margin: .7rem 0 2rem }
+    .inputs { background: white; border: 1px solid #c4d2d2; border-radius: .8rem; padding: clamp(1rem, 3vw, 2rem) }
+    .chooser { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.3rem }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem }
+    label, h2 { font-weight: 650 }
+    textarea, select, button { font: inherit; border-radius: .35rem }
+    textarea, select { border: 1px solid #8b9da1; background: white; color: inherit; padding: .5rem .65rem }
+    textarea { display: block; width: 100%; min-height: 11rem; margin: .45rem 0 1.1rem; resize: vertical; line-height: 1.6 }
+    button { padding: .6rem 1.2rem; background: #125a52; color: white; border: 0; font-weight: 650; cursor: pointer }
+    :focus-visible { outline: 3px solid #046ca6; outline-offset: 3px }
+    h2 { font-size: 1.25rem; margin: 1.8rem 0 .5rem }
+    #summary { color: #3c5359; margin: 0 0 1rem }
+    ol { padding: 0; list-style-type: none; margin: 0 }
+    li { background: white; border: 1px solid #c4d2d2; border-left: .3rem solid #61767c; border-radius: .45rem; padding: 1rem 1.25rem; margin-bottom: .7rem; overflow-wrap: anywhere }
+    .supported { border-left-color: #13705b } .contradicted { border-left-color: #aa3b30 }
+    .conflicting { border-left-color: #87532b }
+    .label { font-size: .85rem; font-weight: 700; color: #385158 }
+    li strong { display: block; font-size: 1.08rem; margin: .22rem 0 .5rem }
+    li p { color: #476069; margin: .25rem 0 0 }
+    @media (max-width: 42rem) { .pair { grid-template-columns: 1fr; gap: 0 } textarea { min-height: 8rem } }
+  </style>
+  <script defer src="checker.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Grounded or not?</h1>
+      <p>Check each claim in an answer against a reference policy. Both texts stay in your browser.</p>
+    </header>
+    <p id="preview-help">To run the checker, download this HTML file and open it in Chrome, Edge, Firefox, or Safari. The checker runs offline.</p>
+    <div id="interactive" hidden>
+      <section class="inputs" aria-label="Checker inputs">
+        <div class="chooser"><label for="example">Try an example</label><select id="example"></select></div>
+        <div class="pair">
+          <div><label for="reference">Reference policy</label><textarea id="reference" required></textarea></div>
+          <div><label for="answer">Answer to check</label><textarea id="answer" required></textarea></div>
+        </div>
+        <button type="button" id="check-answer">Check answer</button>
+      </section>
+      <section aria-labelledby="results-title">
+        <h2 id="results-title" tabindex="-1">Claim verdicts</h2>
+        <p id="summary" role="status"></p>
+        <ol id="results"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
